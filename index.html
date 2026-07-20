@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijay L Narasimhan — Applied Tools Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #12192E;
+    --panel: #1B2440;
+    --panel-hover: #212C4E;
+    --rule: #33406A;
+    --parchment: #F1EDE3;
+    --parchment-dim: #A9AFC4;
+    --brass: #C9A227;
+    --brass-dim: #8F7423;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin: 0;
+    background: var(--ink);
+    color: var(--parchment);
+    font-family: 'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---- Header ---- */
+
+  header{
+    padding: 96px 0 64px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin: 0 0 20px;
+  }
+
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-optical-sizing: auto;
+    font-size: clamp(34px, 5.5vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 20px;
+  }
+
+  header p.lede{
+    max-width: 56ch;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--parchment-dim);
+    margin: 0;
+  }
+
+  header p.lede strong{
+    color: var(--parchment);
+    font-weight: 500;
+  }
+
+  .credentials{
+    margin-top: 28px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--parchment-dim);
+    letter-spacing: 0.02em;
+  }
+
+  /* ---- Ledger ---- */
+
+  .ledger{
+    padding: 8px 0 40px;
+  }
+
+  .ledger-head{
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 20px;
+    padding: 22px 0 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--parchment-dim);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .entry{
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    gap: 20px;
+    align-items: start;
+    padding: 26px 12px;
+    margin: 0 -12px;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    color: inherit;
+    border-radius: 6px;
+    position: relative;
+    opacity: 0;
+    animation: rise 0.5s ease forwards;
+    transition: background 0.18s ease, padding-left 0.18s ease;
+  }
+
+  .entry:hover{
+    background: var(--panel);
+    padding-left: 20px;
+  }
+
+  .entry:hover .go{
+    transform: translateX(4px);
+    color: var(--brass);
+  }
+
+  .entry:hover .code{
+    color: var(--brass);
+  }
+
+  @keyframes rise{
+    from{ opacity: 0; transform: translateY(8px); }
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  .code{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--parchment-dim);
+    padding-top: 3px;
+    transition: color 0.18s ease;
+  }
+
+  .entry-main h2{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    margin: 0 0 6px;
+    letter-spacing: -0.005em;
+  }
+
+  .entry-main p{
+    margin: 0 0 12px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--parchment-dim);
+    max-width: 46ch;
+  }
+
+  .tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    color: var(--parchment-dim);
+    white-space: nowrap;
+  }
+
+  .tag.stamp{
+    border-color: var(--brass-dim);
+    color: var(--brass);
+    transform: rotate(-2deg);
+  }
+
+  .right-col{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .go{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 18px;
+    color: var(--parchment-dim);
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+
+  /* ---- Footer ---- */
+
+  footer{
+    padding: 56px 0 96px;
+    border-top: 1px solid var(--rule);
+    margin-top: 8px;
+  }
+
+  footer .note{
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--parchment-dim);
+    max-width: 60ch;
+  }
+
+  footer .note a{
+    color: var(--brass);
+    text-decoration: none;
+    border-bottom: 1px solid var(--brass-dim);
+  }
+
+  footer .note a:hover{
+    border-color: var(--brass);
+  }
+
+  footer .sign{
+    margin-top: 28px;
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    color: var(--parchment);
+  }
+
+  /* ---- Responsive ---- */
+
+  @media (max-width: 640px){
+    header{ padding: 64px 0 40px; }
+
+    .ledger-head{ display: none; }
+
+    .entry, .entry:hover{
+      grid-template-columns: 40px 1fr;
+      padding-left: 0;
+    }
+
+    .right-col{
+      grid-column: 2;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0;
+    }
+
+    .code{ font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Applied Tools — Field Ledger</p>
+    <h1>Thirty years of procurement<br>practice, built into software.</h1>
+    <p class="lede">
+      Each entry below is a working application, not a mockup — built from
+      <strong>methods developed across BP, Shell, NESO, and independent
+      practice</strong>: category strategy, contract governance, ESG
+      diagnostics, project stage-gating, and a few things built purely
+      out of curiosity.
+    </p>
+    <p class="credentials">VIJAY L NARASIMHAN — MCIPS · PMP · MBA · MTECH (IIT KANPUR)</p>
+  </header>
+
+  <section class="ledger">
+    <div class="ledger-head">
+      <span>Ref</span>
+      <span>Entry</span>
+      <span>Open</span>
+    </div>
+
+    <a class="entry" href="https://rags1816.github.io/CategoryAI/" style="animation-delay:0.02s">
+      <span class="code">VLN·01</span>
+      <div class="entry-main">
+        <h2>Category AI</h2>
+        <p>End-to-end category management — portfolio tiering built on Kraljic and Five Forces logic, AI-assisted scoring.</p>
+        <div class="tags">
+          <span class="tag stamp">Demo</span>
+          <span class="tag">Procurement</span>
+          <span class="tag">HTML</span>
+        </div>
+      </div>
+      <div class="right-col"><span class="go">→</span></div>
+    </a>
+
+    <a class="entry" href="https://rags1816.github.io/CLM/" style="animation-delay:0.06s">
+      <span class="code">VLN·02</span>
+      <div class="entry-main">
+        <h2>CLM Suite</h2>
+        <p>Contract lifecycle management — tiering, obligations &amp; SLA tracking, QBRs, and a CPO-facing governance rollup.</p>
+        <div class="tags">
+          <span class="tag stamp">Demo</span>
+          <span class="tag">Procurement</span>
+          <span class="tag">HTML</span>
+        </div>
+      </div>
+      <div class="right-col"><span class="go">→</span></div>
+    </a>
+
+    <a class="entry" href="https://rags1816.github.io/ProjectCI/" style="animation-delay:0.10s">
+      <span class="code">VLN·03</span>
+      <div class="entry-main">
+        <h2>ProjectCI</h2>
+        <p>DMAIC / Stage-Gate portfolio dashboard — CPM scheduling, earned value, SPC quality control, board-ready decision packs.</p>
+        <div class="tags">
+          <span class="tag stamp">Demo</span>
+          <span class="tag">Project Mgmt</span>
+          <span class="tag">JS</span>
+        </div>
+      </div>
+      <div class="right-col"><span class="go">→</span></div>
+    </a>
+
+    <a class="entry" href="https://rags1816.github.io/MarketingAI/" style="animation-delay:0.14s">
+      <span class="code">VLN·04</span>
+      <div class="entry-main">
+        <h2>Marketing AI Suite</h2>
+        <p>Idea to board-ready B2B strategy — PESTEL, Five Forces, STP, ABM tiering, cascading through a governed 11-module pipeline.</p>
+        <div class="tags">
+          <span class="tag stamp">Demo</span>
+          <span class="tag">Strategy</span>
+          <span class="tag">React</span>
+        </div>
+      </div>
+      <div class="right-col"><span class="go">→</span></div>
+    </a>
+
+    <a class="entry" href="https://rags1816.github.io/ESG_BcorpHub/" style="animation-delay:0.18s">
+      <span class="code">VLN·05</span>
+      <div class="entry-main">
+        <h2>ESG Hub</h2>
+        <p>Multi-tenant ESG platform — maturity diagnostic, GHG Protocol carbon calculator, and B Corp readiness in one flow.</p>
+        <div class="tags">
+          <span class="tag stamp">Demo</span>
+          <span class="tag">ESG</span>
+          <span class="tag">HTML</span>
+        </div>
+      </div>
+      <div class="right-col"><span class="go">→</span></div>
+    </a>
+
+    <a class="entry" href="https://rags1816.github.io/ESGdiagnostics/" style="animation-delay:0.22s">
+      <span class="code">VLN·06</span>
+      <div class="entry-main">
+        <h2>ESG Diagnostic Toolkit</h2>
+        <p>A lighter, no-login ESG self-assessment — 21 questions, sector-benchmarked, works fully without AI.</p>
+        <div class="tags">
+          <span class="tag stamp">Live</span>
+          <span class="tag">ESG</span>
+          <span class="tag">HTML</span>
+        </div>
+      </div>
+      <div class="right-col"><span class="go">→</span></div>
+    </a>
+
+    <a class="entry" href="https://rags1816.github.io/Cyber/" style="animation-delay:0.26s">
+      <span class="code">VLN·07</span>
+      <div class="entry-main">
+        <h2>CyberScore Pro</h2>
+        <p>Cybersecurity self-assessment for business audiences — plain-language, control-domain scoring for non-specialists.</p>
+        <div class="tags">
+          <span class="tag stamp">Demo</span>
+          <span class="tag">Security</span>
+          <span class="tag">HTML</span>
+        </div>
+      </div>
+      <div class="right-col"><span class="go">→</span></div>
+    </a>
+
+    <a class="entry" href="https://rags1816.github.io/Career-toolkit/" style="animation-delay:0.30s">
+      <span class="code">VLN·08</span>
+      <div class="entry-main">
+        <h2>Career Toolkit</h2>
+        <p>A CV, SWOT and STAR-answer toolkit — evidence-to-criterion mapping for senior, criterion-scored job applications.</p>
+        <div class="tags">
+          <span class="tag stamp">Demo</span>
+          <span class="tag">Career</span>
+          <span class="tag">HTML</span>
+        </div>
+      </div>
+      <div class="right-col"><span class="go">→</span></div>
+    </a>
+
+    <a class="entry" href="https://rags1816.github.io/inocarbon-demo/" style="animation-delay:0.34s">
+      <span class="code">VLN·09</span>
+      <div class="entry-main">
+        <h2>i-NoCarbon Freemium</h2>
+        <p>Carbon footprint demo app — dual AI provider panel, personalised recommendations, PDF &amp; email reporting.</p>
+        <div class="tags">
+          <span class="tag stamp">Live</span>
+          <span class="tag">Carbon</span>
+          <span class="tag">Flask</span>
+        </div>
+      </div>
+      <div class="right-col"><span class="go">→</span></div>
+    </a>
+
+    <a class="entry" href="https://rags1816.github.io/Raaga/" style="animation-delay:0.38s">
+      <span class="code">VLN·10</span>
+      <div class="entry-main">
+        <h2>Raaga</h2>
+        <p>An Indian classical music studio — 18 instruments, AI raaga tutor, gharana analyser. Built to learn, not to sell.</p>
+        <div class="tags">
+          <span class="tag stamp">Beta</span>
+          <span class="tag">Music</span>
+          <span class="tag">HTML</span>
+        </div>
+      </div>
+      <div class="right-col"><span class="go">→</span></div>
+    </a>
+
+  </section>
+
+  <footer>
+    <p class="note">
+      Everything above is original work — see each repository's own
+      <code>README.md</code> and <code>METHODOLOGY.md</code> for what it
+      does and the thinking behind it. Code and methodology are shared for
+      demonstration; reuse terms are set out per repository
+      (<a href="https://github.com/rags1816/.github/blob/main/LICENSE">default license</a>).
+    </p>
+    <p class="sign">— Vijay L Narasimhan</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
